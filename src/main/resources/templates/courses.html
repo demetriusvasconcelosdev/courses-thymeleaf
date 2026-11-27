@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <meta charset="utf-8" /><title>Courses</title
+  ><style>
+    body {
+      background: #f8f6ed;
+      color: #133b32;
+      margin: 10vw;
+      font: 18px system-ui;
+    }
+    input,
+    button {
+      padding: 0.7rem;
+      border: 1px solid #dcd9c9;
+      border-radius: 0.4rem;
+    }
+    button {
+      background: #155343;
+      color: white;
+    }
+    form {
+      padding: 1rem;
+      background: white;
+      border-radius: 0.7rem;
+      margin-bottom: 1rem;
+    }
+  </style>
+  <h1>Course catalog</h1>
+  <form method="post" action="/save">
+    <input required name="name" placeholder="Course" /><input
+      required
+      name="category"
+      placeholder="Category"
+    /><button>Create</button>
+  </form>
+  <form method="post" action="/save" th:each="item : ${courses}">
+    <input type="hidden" name="id" th:value="${item.key}" /><input
+      required
+      name="name"
+      th:value="${item.value.name}"
+    /><input required name="category" th:value="${item.value.category}" /><label
+      ><input
+        type="checkbox"
+        name="active"
+        th:checked="${item.value.active}"
+      />Active</label
+    ><button>Save</button><button formaction="/remove">Remove</button>
+  </form>
+</html>
